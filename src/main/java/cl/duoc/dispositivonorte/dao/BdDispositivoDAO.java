@@ -7,37 +7,37 @@ import java.util.List;
 public class BdDispositivoDAO implements IDispositivoDAO{
 
     @Override
-    public List<Dispositivo> listarTodos() throws PersistenciaException {
+    public List<Dispositivo> listarTodos() throws SQLException {
         return List.of();
     }
 
     @Override
-    public boolean insertar(Dispositivo dispositivo) throws PersistenciaException {
+    public void insertar(Dispositivo dispositivo) throws SQLException {
+
+    }
+
+    @Override
+    public void eliminar(String codigoInterno) throws SQLException {
+
+    }
+
+    @Override
+    public void actualizar(Dispositivo dispositivo) throws SQLException {
+
+    }
+
+    @Override
+    public boolean existeCodigo(String codigoInterno) throws SQLException {
         return false;
     }
 
     @Override
-    public boolean eliminar(String codigoInterno) throws PersistenciaException {
-        return false;
-    }
-
-    @Override
-    public boolean actualizar(Dispositivo dispositivo) throws PersistenciaException {
-        return false;
-    }
-
-    @Override
-    public boolean existeCodigo(String codigoInterno) throws PersistenciaException {
-        return false;
-    }
-
-    @Override
-    public int contarPorCliente(String rutCliente) throws PersistenciaException {
+    public int contarPorCliente(String rutCliente) throws SQLException {
         return 0;
     }
 
     @Override
-    public int contarEnMantencionPorTipo(String tipo) throws PersistenciaException {
+    public int contarEnMantencionPorTipo(String tipo) throws SQLException {
         return 0;
     }
 }
