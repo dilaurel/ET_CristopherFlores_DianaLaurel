@@ -1,6 +1,6 @@
 package cl.duoc.dispositivonorte.model;
 
-public abstract class Dispositivo {
+public abstract class Dispositivo implements Entregable {
 
     private String codigoInterno;
     private String marca;
