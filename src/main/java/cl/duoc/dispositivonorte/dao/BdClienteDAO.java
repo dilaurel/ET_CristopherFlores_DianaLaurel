@@ -25,15 +25,8 @@ public class BdClienteDAO implements IClienteDAO {
                 );
                 clientes.add(cliente);
             }
-        } catch (SQLException e) {
-            throw new SQLException("Error al obtener lista clientes desde la base de datos.", e);
         }
         return clientes;
-    }
-
-    @Override
-    public Cliente buscarPorRut(String rut) throws SQLException {
-        return null;
     }
 
     @Override
@@ -58,12 +51,6 @@ public class BdClienteDAO implements IClienteDAO {
             ps.setString(3, cliente.getRut());
             return ps.executeUpdate() > 0;
         }
-    }
-
-    @Override
-    public boolean eliminar(String rut) throws SQLException {
-
-        return false;
     }
 
     @Override
