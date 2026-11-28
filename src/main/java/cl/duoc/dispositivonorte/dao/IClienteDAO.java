@@ -1,5 +1,9 @@
 package cl.duoc.dispositivonorte.dao;
 
+import cl.duoc.dispositivonorte.model.Cliente;
+
+import java.util.List;
+
 public interface IClienteDAO {
     List<Cliente> listarTodos() throws PersistenciaException;
 
