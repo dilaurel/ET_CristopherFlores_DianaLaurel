@@ -10,13 +10,13 @@ public interface IClienteDAO {
     Cliente buscarPorRut(String rut) throws SQLException;
 
     /*Registra un nuevo cliente en la base de datos*/
-    void insertar(Cliente cliente) throws SQLException;
+    boolean insertar(Cliente cliente) throws SQLException;
 
     /* Actualiza los datos de un cliente existente*/
-    void actualizar(Cliente cliente) throws SQLException;
+    boolean actualizar(Cliente cliente) throws SQLException;
 
     /*Elimina un cliente por su RUT*/
-    void eliminar(String rut) throws SQLException;
+    boolean eliminar(String rut) throws SQLException;
 
     /* Verifica si ya existe un cliente registrado con el RUT indicado*/
     boolean existeRut(String rut) throws SQLException;

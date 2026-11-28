@@ -37,49 +37,44 @@ public class BdClienteDAO implements IClienteDAO {
     }
 
     @Override
-    public void insertar(Cliente cliente) throws SQLException {
+    public boolean insertar(Cliente cliente) throws SQLException {
         String sql = "INSERT INTO cliente (rut, nombre, telefono) VALUES (?, ?, ?)";
         try (Connection conexion = ConexionBD.obtenerConexion();
-             PreparedStatement ps = conexion.prepareStatement(sql)){
+             PreparedStatement ps = conexion.prepareStatement(sql)) {
             ps.setString(1, cliente.getRut());
             ps.setString(2, cliente.getNombre());
             ps.setString(3, cliente.getTelefono());
-            ps.executeUpdate();
-        } catch (SQLException e) {
-            throw new SQLException("Error al insertar al cliente en la base de datos.",e);
+            return ps.executeUpdate() > 0;
         }
     }
 
     @Override
-    public void actualizar(Cliente cliente) throws SQLException {
+    public boolean actualizar(Cliente cliente) throws SQLException {
         String sql = "UPDATE cliente SET nombre = ?, telefono = ? WHERE rut = ?";
         try (Connection conexion = ConexionBD.obtenerConexion();
-             PreparedStatement ps = conexion.prepareStatement(sql)){
+             PreparedStatement ps = conexion.prepareStatement(sql)) {
             ps.setString(1, cliente.getNombre());
             ps.setString(2, cliente.getTelefono());
             ps.setString(3, cliente.getRut());
-            ps.executeUpdate();
-        } catch (SQLException e) {
-            throw new SQLException("Error al actualizar datos del cliente en la base de datos.", e);
+            return ps.executeUpdate() > 0;
         }
     }
 
     @Override
-    public void eliminar(String rut) throws SQLException {
+    public boolean eliminar(String rut) throws SQLException {
 
+        return false;
     }
 
     @Override
     public boolean existeRut(String rut) throws SQLException {
         String sql = "SELECT 1 FROM cliente WHERE rut = ?";
         try (Connection conexion = ConexionBD.obtenerConexion();
-             PreparedStatement ps = conexion.prepareStatement(sql)){
+             PreparedStatement ps = conexion.prepareStatement(sql)) {
             ps.setString(1, rut);
-            try (ResultSet rs = ps.executeQuery()){
+            try (ResultSet rs = ps.executeQuery()) {
                 return rs.next();
             }
-        } catch (SQLException e) {
-            throw new SQLException("Error al verificar si existe el RUT del cliente en la base de datos", e);
         }
     }
 }
