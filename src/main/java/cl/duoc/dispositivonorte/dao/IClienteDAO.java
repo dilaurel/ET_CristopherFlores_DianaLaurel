@@ -1,7 +1,6 @@
 package cl.duoc.dispositivonorte.dao;
-
 import cl.duoc.dispositivonorte.model.Cliente;
-
+import java.sql.SQLException;
 import java.util.List;
 
 public interface IClienteDAO {

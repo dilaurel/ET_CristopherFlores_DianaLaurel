@@ -2,6 +2,7 @@ package cl.duoc.dispositivonorte.dao;
 
 import cl.duoc.dispositivonorte.model.Dispositivo;
 
+import java.sql.SQLException;
 import java.util.List;
 
 public class BdDispositivoDAO implements IDispositivoDAO{
