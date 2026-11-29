@@ -10,13 +10,13 @@ public interface IDispositivoDAO {
     List<Dispositivo> listarTodos() throws SQLException;
 
     /* Guarda un dispositivo nuevo con todos sus datos*/
-    void insertar(Dispositivo dispositivo) throws SQLException;
+    boolean insertar(Dispositivo dispositivo) throws SQLException;
 
     /* Elimina el dispositivo con el código interno indicado*/
-    void eliminar(String codigoInterno) throws SQLException;
+    boolean eliminar(String codigoInterno) throws SQLException;
 
     /*Modifica datos del dispositivo*/
-    void actualizar(Dispositivo dispositivo) throws SQLException;
+    boolean actualizar(Dispositivo dispositivo) throws SQLException;
 
     /*Verifica si ya existe un dispositivo con el código interno indicado*/
     boolean existeCodigo(String codigoInterno) throws SQLException;
