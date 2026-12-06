@@ -2,11 +2,10 @@ package cl.duoc.dispositivonorte.conexionDB;
 
 public class PersistenciaException extends Exception {
 
-    public PersistenciaException(String mensaje) {
-        super(mensaje);
+
+    public PersistenciaException(String message) {
+        super(message);
     }
 
-    public PersistenciaException(String mensaje, Throwable causa) {
-        super(mensaje, causa);
-    }
+    public PersistenciaException(String message, Throwable cause) {super(message,cause);}
 }
