@@ -15,28 +15,36 @@ public class Cliente {
         setTelefono(telefono);
     }
 
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
     public String getRut() {
         return rut;
     }
 
     public void setRut(String rut) {
-        if (rut == null || rut.isBlank())
+        if (rut == null || rut.isBlank()) {
             throw new IllegalArgumentException("El RUT del cliente es obligatorio.");
-
+        }
         String rutLimpio = rut.trim().toUpperCase();
-        if (!rutLimpio.matches("^[0-9]{7,8}-[0-9K]$"))
-            throw new IllegalArgumentException("Formato invalido: use 7 u 8 numeros, guion y digito verificador (ej: 12345678-9).");
+        if (!rutLimpio.matches("^[0-9]{7,8}-[0-9K]$")) {
+            throw new IllegalArgumentException("Formato inválido (ej: 12345678-9 o 12345678-K).");
+        }
         this.rut = rutLimpio;
     }
-
 
     public String getNombre() {
         return nombre;
     }
 
     public void setNombre(String nombre) {
-        if (nombre == null || nombre.trim().isEmpty()){
-            throw new IllegalArgumentException("El nombre no puede estar vacío");
+        if (nombre == null || nombre.isBlank()) {
+            throw new IllegalArgumentException("El nombre del cliente es obligatorio.");
         }
         this.nombre = nombre.trim();
     }
@@ -46,20 +54,13 @@ public class Cliente {
     }
 
     public void setTelefono(String telefono) {
-        if (telefono == null || telefono.isBlank())
+        if (telefono == null || telefono.isBlank()) {
             throw new IllegalArgumentException("El teléfono del cliente es obligatorio.");
+        }
         String telLimpio = telefono.trim();
-        if (!telLimpio.matches("^(\\+56)?[0-9]{9}$"))
-            throw new IllegalArgumentException("Formato invalido: ingrese 9 digitos (ej: 912345678 o +56912345678).");
+        if (!telLimpio.matches("^[0-9]{9}$")) {
+            throw new IllegalArgumentException("Formato inválido: ingrese 9 dígitos (ej: 912345678).");
+        }
         this.telefono = telLimpio;
     }
-
-    public int getId() {
-        return id;
-    }
-
-    public void setId(int id) {
-        this.id = id;
-    }
-
 }
