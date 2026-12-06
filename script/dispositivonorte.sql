@@ -26,7 +26,7 @@ CREATE TABLE dispositivo (
                              almacenamiento  INT          NOT NULL,
                              estado          VARCHAR(15)  NOT NULL,
                              cliente         VARCHAR(12)  NOT NULL,
-                             id_tipo            VARCHAR(8)  NOT NULL,
+                             id_tipo         INT  NOT NULL,
                              pantallaTactil  BOOLEAN      NULL,
                              tipoProcesador  VARCHAR(7)  NULL,
                              tieneLapiz      BOOLEAN      NULL,
