@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox prefHeight="610.0" prefWidth="880.0" stylesheets="@estilos.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.dispositivonorte.controller.FormularioController">
+    <children>
+        <!-- Barra superior azul de borde a borde -->
+        <VBox styleClass="barra-superior">
+            <children>
+                <Label fx:id="lblTituloFormulario" text="DISPOSITIVO NORTE — REGISTRO DE DISPOSITIVO">
+                    <font>
+                        <Font size="19.0" />
+                    </font>
+                </Label>
+                <Label style="-fx-font-size: 13px; -fx-font-weight: normal; -fx-text-fill: #DCE4EC;" text="Asociar cliente y registrar o editar datos del dispositivo" />
+            </children>
+        </VBox>
+
+        <!-- Contenido principal con margen interior y crecimiento automático -->
+        <VBox spacing="16.0" VBox.vgrow="ALWAYS">
+            <padding>
+                <Insets bottom="20.0" left="24.0" right="24.0" top="18.0" />
+            </padding>
+            <children>
+                <!-- SECCIÓN 1: CLIENTE ASOCIADO -->
+                <VBox spacing="8.0">
+                    <children>
+                        <Label styleClass="subtitulo-seccion" text="Cliente Asociado" />
+                        <HBox spacing="15.0">
+                            <children>
+                                <ComboBox fx:id="cmbTipoCliente" maxWidth="1.7976931348623157E308" promptText="Seleccionar Cliente existente / nuevo..." HBox.hgrow="ALWAYS" />
+                                <ComboBox fx:id="cmbClientesRegistrados" maxWidth="1.7976931348623157E308" promptText="Seleccionar cliente registrado..." HBox.hgrow="ALWAYS" />
+                            </children>
+                        </HBox>
+                        <HBox spacing="15.0">
+                            <children>
+                                <VBox spacing="4.0" prefWidth="190.0">
+                                    <children>
+                                        <Label style="-fx-font-weight: bold;" text="RUT:" />
+                                        <TextField fx:id="txtRutCliente" promptText="12.345.678-9" />
+                                    </children>
+                                </VBox>
+                                <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                                    <children>
+                                        <Label style="-fx-font-weight: bold;" text="Nombre:" />
+                                        <TextField fx:id="txtNombreCliente" promptText="Nombre completo" />
+                                    </children>
+                                </VBox>
+                                <VBox spacing="4.0" prefWidth="210.0">
+                                    <children>
+                                        <Label style="-fx-font-weight: bold;" text="Teléfono:" />
+                                        <TextField fx:id="txtTelefonoCliente" promptText="+56 9 1234 5678" />
+                                    </children>
+                                </VBox>
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+
+                <!-- SECCIÓN 2: DATOS DEL DISPOSITIVO -->
+                <VBox spacing="8.0">
+                    <children>
+                        <Label styleClass="subtitulo-seccion" text="Datos del Dispositivo" />
+                        <HBox spacing="15.0">
+                            <children>
+                                <VBox spacing="4.0" prefWidth="140.0">
+                                    <children>
+                                        <Label style="-fx-font-weight: bold;" text="Código:" />
+                                        <TextField fx:id="txtCodigo" promptText="Ej: T-001" />
+                                    </children>
+                                </VBox>
+                                <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                                    <children>
+                                        <Label style="-fx-font-weight: bold;" text="Marca:" />
+                                        <TextField fx:id="txtMarca" promptText="Ej: Lenovo" />
+                                    </children>
+                                </VBox>
+                                <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                                    <children>
+                                        <Label style="-fx-font-weight: bold;" text="Modelo:" />
+                                        <TextField fx:id="txtModelo" promptText="Ej: ThinkPad" />
+                                    </children>
+                                </VBox>
+                                <VBox spacing="4.0" prefWidth="165.0">
+                                    <children>
+                                        <Label style="-fx-font-weight: bold;" text="Almacenamiento (GB):" />
+                                        <TextField fx:id="txtAlmacenamiento" promptText="Ej: 512" />
+                                    </children>
+                                </VBox>
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+
+                <!-- SECCIÓN 3: TIPO Y DATOS ESPECÍFICOS -->
+                <VBox spacing="10.0">
+                    <children>
+                        <Label styleClass="subtitulo-seccion" text="Tipo y Datos Específicos" />
+                        <HBox spacing="25.0">
+                            <children>
+                                <RadioButton fx:id="rbNotebook" text="Notebook" />
+                                <RadioButton fx:id="rbTablet" text="Tablet" />
+                            </children>
+                        </HBox>
+                        <HBox alignment="BOTTOM_LEFT" spacing="15.0">
+                            <children>
+                                <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                                    <children>
+                                        <Label style="-fx-font-weight: bold;" text="Procesador:" />
+                                        <TextField fx:id="txtProcesador" promptText="Ej: Intel Core i5" />
+                                    </children>
+                                </VBox>
+                                <CheckBox fx:id="chkPantallaTactil" minHeight="36.0" text="Pantalla táctil" />
+
+                                <VBox spacing="4.0" prefWidth="170.0">
+                                    <children>
+                                        <Label style="-fx-font-weight: bold;" text="Tamaño Pantalla:" />
+                                        <TextField fx:id="txtTamanioPantalla" promptText="Ej: 10.5" />
+                                    </children>
+                                </VBox>
+                                <CheckBox fx:id="chkTieneLapiz" minHeight="36.0" text="Incluye lápiz" />
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+
+                <!-- BOTONES DE ACCIÓN -->
+                <HBox spacing="15.0">
+                    <padding>
+                        <Insets top="8.0" />
+                    </padding>
+                    <children>
+                        <Button fx:id="btnGuardar" prefHeight="38.0" prefWidth="160.0" styleClass="btn-primario" text="GUARDAR" />
+                        <Button fx:id="btnCancelar" prefHeight="38.0" prefWidth="140.0" styleClass="btn-secundario" text="CANCELAR" />
+                    </children>
+                </HBox>
+
+                <!-- MENSAJE DE ESTADO / ERROR -->
+                <Label fx:id="lblMensaje" maxWidth="1.7976931348623157E308" wrapText="true" />
+            </children>
+        </VBox>
+    </children>
+</VBox>
