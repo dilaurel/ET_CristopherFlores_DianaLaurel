@@ -15,7 +15,7 @@ public class App extends Application {
             throw new IllegalStateException("No se encontró la vista principal: " + VISTA_PRINCIPAL);
         }
         Parent root = FXMLLoader.load(vista);
-        stage.setTitle("Taller de Mantenciones DispositivoNorte");
+        stage.setTitle("Gestión de Mantenciones - DispositivoNorte");
         stage.setScene(new Scene(root));
         stage.show();
     }
