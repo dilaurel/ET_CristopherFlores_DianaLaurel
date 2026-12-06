@@ -8,8 +8,7 @@ public class Cliente {
     private String telefono;
 
 
-    public Cliente(int id, String rut, String nombre, String telefono) {
-        setId(id);
+    public Cliente(String rut, String nombre, String telefono) {
         setRut(rut);
         setNombre(nombre);
         setTelefono(telefono);
@@ -64,5 +63,10 @@ public class Cliente {
             throw new IllegalArgumentException("El telefono debe tener exactamente 9 digitos numericos (ej: 912345678).");
 
         this.telefono = t.trim();
+    }
+
+    @Override
+    public String toString() {
+        return rut + " - " + nombre;
     }
 }

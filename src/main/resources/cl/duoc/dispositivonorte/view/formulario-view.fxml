@@ -40,7 +40,7 @@
                                 <VBox spacing="4.0" prefWidth="190.0">
                                     <children>
                                         <Label style="-fx-font-weight: bold;" text="RUT:" />
-                                        <TextField fx:id="txtRutCliente" promptText="12.345.678-9" />
+                                        <TextField fx:id="txtRutCliente" promptText="12345678-9" />
                                     </children>
                                 </VBox>
                                 <VBox spacing="4.0" HBox.hgrow="ALWAYS">
@@ -52,7 +52,7 @@
                                 <VBox spacing="4.0" prefWidth="210.0">
                                     <children>
                                         <Label style="-fx-font-weight: bold;" text="Teléfono:" />
-                                        <TextField fx:id="txtTelefonoCliente" promptText="+56 9 1234 5678" />
+                                        <TextField fx:id="txtTelefonoCliente" promptText="912345678" />
                                     </children>
                                 </VBox>
                             </children>
@@ -110,7 +110,7 @@
                                 <VBox spacing="4.0" HBox.hgrow="ALWAYS">
                                     <children>
                                         <Label style="-fx-font-weight: bold;" text="Procesador:" />
-                                        <TextField fx:id="txtProcesador" promptText="Ej: Intel Core i5" />
+                                        <TextField fx:id="txtProcesador" promptText="Ej: Intel o AMD" />
                                     </children>
                                 </VBox>
                                 <CheckBox fx:id="chkPantallaTactil" minHeight="36.0" text="Pantalla táctil" />

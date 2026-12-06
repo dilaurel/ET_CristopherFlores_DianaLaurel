@@ -25,7 +25,7 @@ public class BdDispositivoDAO implements IDispositivoDAO{
                 "c.telefono AS cliente_telefono " +
                 "FROM dispositivo d " +
                 "INNER JOIN cliente c ON d.cliente = c.rut " +
-                "ORDER BY d.codigo_interno";
+                "ORDER BY d.codigoInterno";
 
         try (
                 Connection conexion = ConexionBD.obtenerConexion();
@@ -36,14 +36,13 @@ public class BdDispositivoDAO implements IDispositivoDAO{
             while (rs.next()) {
 
                 Cliente cliente = new Cliente(
-                        rs.getInt("cliente_id"),
+
                         rs.getString("cliente_rut"),
                         rs.getString("cliente_nombre"),
                         rs.getString("cliente_telefono")
                 );
 
-                if (rs.getInt("id_tipo") == 1) {
-
+                if (Tablet.TIPO.equalsIgnoreCase(rs.getString("tipo"))) {
                     Tablet tablet = new Tablet(
                             rs.getString("codigoInterno"),
                             rs.getString("marca"),
@@ -244,28 +243,23 @@ public class BdDispositivoDAO implements IDispositivoDAO{
 
 
     @Override
-    public int contarPorCliente(int idCliente) throws PersistenciaException {
-
-        String sql = "SELECT COUNT(*) FROM dispositivo WHERE id_cliente = ?";
+    public int contarPorCliente(String rut) throws PersistenciaException {
+        String sql = "SELECT COUNT(*) FROM dispositivo WHERE UPPER(TRIM(cliente)) = UPPER(TRIM(?)) AND estado <> ?";
 
         try (
                 Connection conexion = ConexionBD.obtenerConexion();
                 PreparedStatement ps = conexion.prepareStatement(sql)
         ) {
-
-            ps.setInt(1, idCliente);
+            ps.setString(1, rut);
+            ps.setString(2, Dispositivo.EST_ENTREGADO);
 
             try (ResultSet rs = ps.executeQuery()) {
-
                 if (rs.next()) {
                     return rs.getInt(1);
                 }
             }
-
         } catch (SQLException e) {
-            throw new PersistenciaException(
-                    "Error al contar dispositivos del cliente.", e
-            );
+            throw new PersistenciaException("Error al contar dispositivos activos del cliente.", e);
         }
 
         return 0;
@@ -276,15 +270,14 @@ public class BdDispositivoDAO implements IDispositivoDAO{
     @Override
     public int contarEnMantencionPorTipo(String tipo) throws PersistenciaException {
 
-        String sql = "SELECT COUNT(*) FROM dispositivo WHERE tipo = ? AND estado = ?";
-
+        String sql = "SELECT COUNT(*) FROM dispositivo WHERE tipo = ? AND estado <> ?";
         try (
                 Connection conexion = ConexionBD.obtenerConexion();
                 PreparedStatement ps = conexion.prepareStatement(sql)
         ) {
 
             ps.setString(1, tipo);
-            ps.setString(2, Dispositivo.EST_MANTENCION);
+            ps.setString(2, Dispositivo.EST_ENTREGADO);
 
             try (ResultSet rs = ps.executeQuery()) {
 

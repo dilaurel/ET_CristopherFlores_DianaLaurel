@@ -29,7 +29,7 @@ public class BdClienteDAO implements IClienteDAO {
             while (rs.next()) {
 
                 Cliente cliente = new Cliente(
-                        rs.getInt("id"),
+
                         rs.getString("rut"),
                         rs.getString("nombre"),
                         rs.getString("telefono")

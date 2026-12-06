@@ -18,7 +18,7 @@ public interface IDispositivoDAO {
 
     boolean existeCodigo(String codigoInterno) throws PersistenciaException;
 
-    int contarPorCliente(int idCliente) throws PersistenciaException;
+    int contarPorCliente(String rut) throws PersistenciaException;
 
     int contarEnMantencionPorTipo(String tipo) throws PersistenciaException;
 }

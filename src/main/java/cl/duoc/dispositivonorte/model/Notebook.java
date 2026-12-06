@@ -38,8 +38,7 @@ public class Notebook extends Dispositivo {
         if(tipoProcesador == null ||
                 (!tipoProcesador.equalsIgnoreCase("AMD") &&
                         !tipoProcesador.equalsIgnoreCase("Intel"))) {
-            throw new IllegalArgumentException("El procesador del notebook debe ser ");
-        }
+            throw new IllegalArgumentException("El procesador del notebook debe ser Intel o AMD.");        }
 
         this.tipoProcesador = tipoProcesador;
     }
