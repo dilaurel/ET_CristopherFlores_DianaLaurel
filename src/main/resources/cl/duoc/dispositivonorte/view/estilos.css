@@ -1,0 +1,13 @@
+.root { -fx-font-family: "Segoe UI", Arial, sans-serif; -fx-background-color: #f4f6f9; }
+.header-banner { -fx-background-color: #1b4332; -fx-padding: 12 20; }
+.header-title { -fx-text-fill: white; -fx-font-size: 18px; -fx-font-weight: bold; }
+.header-subtitle { -fx-text-fill: #d8f3dc; -fx-font-size: 12px; }
+.btn-primario { -fx-background-color: #2d6a4f; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand; }
+.btn-editar { -fx-background-color: #1d4ed8; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand; }
+.btn-estado { -fx-background-color: #d97706; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand; }
+.btn-eliminar { -fx-background-color: #b91c1c; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand; }
+.btn-secundario { -fx-background-color: #4b5563; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand; }
+.campo-error { -fx-border-color: #dc2626; -fx-border-width: 2px; -fx-border-radius: 3px; }
+.msg-ok { -fx-text-fill: #14532d; -fx-background-color: #dcfce7; -fx-padding: 6 10; -fx-font-weight: bold; }
+.msg-info { -fx-text-fill: #1e3a8a; -fx-background-color: #dbeafe; -fx-padding: 6 10; }
+.msg-error { -fx-text-fill: #7f1d1d; -fx-background-color: #fee2e2; -fx-padding: 6 10; -fx-font-weight: bold; }

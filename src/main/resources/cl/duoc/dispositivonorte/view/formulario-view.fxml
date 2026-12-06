@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane prefHeight="610.0" prefWidth="880.0" stylesheets="@estilos.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.dispositivonorte.controller.FormularioController">
+    <children>
+        <AnchorPane prefHeight="68.0" prefWidth="880.0" styleClass="header-banner">
+            <children>
+                <Label fx:id="lblTituloFormulario" layoutX="24.0" layoutY="10.0" styleClass="header-title" text="DISPOSITIVO NORTE — REGISTRO DE DISPOSITIVO">
+                    <font>
+                        <Font size="19.0" />
+                    </font>
+                </Label>
+                <Label layoutX="24.0" layoutY="38.0" styleClass="header-subtitle" text="Asociar cliente y registrar o editar datos del dispositivo">
+                    <font>
+                        <Font size="13.0" />
+                    </font>
+                </Label>
+            </children>
+        </AnchorPane>
+
+        <Label layoutX="24.0" layoutY="84.0" style="-fx-font-weight: bold;" text="Cliente Asociado" />
+        <ComboBox fx:id="cmbTipoCliente" layoutX="24.0" layoutY="108.0" prefHeight="23.0" prefWidth="250.0" promptText="Seleccionar Cliente existente / nuevo..." />
+        <ComboBox fx:id="cmbClientesRegistrados" layoutX="296.0" layoutY="108.0" prefWidth="260.0" promptText="Seleccionar cliente registrado..." />
+
+        <Label layoutX="24.0" layoutY="146.0" style="-fx-font-weight: bold;" text="RUT:" />
+        <TextField fx:id="txtRutCliente" layoutX="24.0" layoutY="166.0" prefWidth="170.0" promptText="12.345.678-9" />
+
+        <Label layoutX="210.0" layoutY="146.0" style="-fx-font-weight: bold;" text="Nombre:" />
+        <TextField fx:id="txtNombreCliente" layoutX="210.0" layoutY="166.0" prefWidth="250.0" promptText="Nombre completo" />
+
+        <Label layoutX="476.0" layoutY="146.0" style="-fx-font-weight: bold;" text="Teléfono:" />
+        <TextField fx:id="txtTelefonoCliente" layoutX="476.0" layoutY="166.0" prefWidth="180.0" promptText="+56 9 1234 5678" />
+
+
+        <Label layoutX="24.0" layoutY="214.0" style="-fx-font-weight: bold;" text="Datos del Dispositivo" />
+
+        <Label layoutX="24.0" layoutY="238.0" style="-fx-font-weight: bold;" text="Código:" />
+        <TextField fx:id="txtCodigo" layoutX="24.0" layoutY="258.0" prefWidth="140.0" promptText="Ej: T-001" />
+
+        <Label layoutX="180.0" layoutY="238.0" style="-fx-font-weight: bold;" text="Marca:" />
+        <TextField fx:id="txtMarca" layoutX="180.0" layoutY="258.0" prefWidth="170.0" promptText="Ej: Lenovo" />
+
+        <Label layoutX="366.0" layoutY="238.0" style="-fx-font-weight: bold;" text="Modelo:" />
+        <TextField fx:id="txtModelo" layoutX="366.0" layoutY="258.0" prefWidth="175.0" promptText="Ej: ThinkPad" />
+
+        <Label layoutX="557.0" layoutY="238.0" style="-fx-font-weight: bold;" text="Almacenamiento (GB):" />
+        <TextField fx:id="txtAlmacenamiento" layoutX="557.0" layoutY="258.0" prefWidth="130.0" promptText="Ej: 512" />
+
+
+        <Label layoutX="24.0" layoutY="362.0" style="-fx-font-weight: bold;" text="Tipo y Datos Específicos" />
+        <RadioButton fx:id="rbNotebook" layoutX="24.0" layoutY="386.0" text="Notebook" />
+        <RadioButton fx:id="rbTablet" layoutX="130.0" layoutY="386.0" text="Tablet" />
+
+        <Label layoutX="24.0" layoutY="416.0" style="-fx-font-weight: bold;" text="Procesador:" />
+        <TextField fx:id="txtProcesador" layoutX="24.0" layoutY="436.0" prefWidth="200.0" promptText="Ej: Intel Core i5" />
+        <CheckBox fx:id="chkPantallaTactil" layoutX="238.0" layoutY="440.0" text="Pantalla táctil" />
+
+        <Label layoutX="410.0" layoutY="416.0" style="-fx-font-weight: bold;" text="Tamaño Pantalla:" />
+        <TextField fx:id="txtTamanioPantalla" layoutX="410.0" layoutY="436.0" prefWidth="140.0" promptText="Ej: 10.5" />
+        <CheckBox fx:id="chkTieneLapiz" layoutX="564.0" layoutY="440.0" text="Incluye lápiz" />
+
+
+        <Button fx:id="btnGuardar" layoutX="24.0" layoutY="490.0" prefHeight="32.0" prefWidth="150.0" styleClass="btn-primario" text="GUARDAR" />
+        <Button fx:id="btnCancelar" layoutX="188.0" layoutY="490.0" prefHeight="32.0" prefWidth="130.0" styleClass="btn-secundario" text="CANCELAR" />
+
+        <Label fx:id="lblMensaje" layoutX="24.0" layoutY="540.0" prefHeight="32.0" prefWidth="832.0" wrapText="true" />
+    </children>
+</AnchorPane>

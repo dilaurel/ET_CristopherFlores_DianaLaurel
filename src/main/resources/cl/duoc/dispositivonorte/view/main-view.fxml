@@ -1,14 +1,46 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="cl.duoc.dispositivonorte.controller.MainController"
-            prefHeight="400.0" prefWidth="600.0">
+<AnchorPane prefHeight="520.0" prefWidth="920.0"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.dispositivonorte.controller.MainController">
+    <children>
+        <VBox prefHeight="65.0" prefWidth="920.0" styleClass="header-banner">
+            <children>
+                <Label styleClass="header-title" text="TALLER DISPOSITIVONORTE - CONTROL DE MANTENCIONES" />
+                <Label styleClass="header-subtitle" text="Listado general, busqueda en tiempo real, estados y costos estimados" />
+            </children>
+        </VBox>
 
+        <Label layoutX="24.0" layoutY="84.0" style="-fx-font-weight: bold;" text="Buscar (Codigo/RUT/Cliente):" />
+        <TextField fx:id="txtBuscar" layoutX="195.0" layoutY="80.0" prefWidth="230.0" promptText="Ej: T-001 o Camila..." />
+
+        <Label layoutX="445.0" layoutY="84.0" style="-fx-font-weight: bold;" text="Filtrar Tipo: " />
+        <ComboBox fx:id="cmbFiltroTipo" layoutX="550.0" layoutY="80.0" prefWidth="140.0" />
+
+        <Button fx:id="btnNuevo" layoutX="720.0" layoutY="78.0" prefHeight="30.0" prefWidth="175.0" styleClass="btn-primario" text="+ NUEVO DISPOSITIVO" />
+
+        <TableView fx:id="tblDispositivos" layoutX="24.0" layoutY="122.0" prefHeight="300.0" prefWidth="872.0">
+            <columns>
+                <TableColumn fx:id="colCodigo" prefWidth="80.0" text="CODIGO" />
+                <TableColumn fx:id="colTipo" prefWidth="85.0" text="TIPO" />
+                <TableColumn fx:id="colMarca" prefWidth="85.0" text="MARCA" />
+                <TableColumn fx:id="colModelo" prefWidth="105.0" text="MODELO" />
+                <TableColumn fx:id="colAlmacenamiento" prefWidth="65.0" text="GB" />
+                <TableColumn fx:id="colEstado" prefWidth="105.0" text="ESTADO" />
+                <TableColumn fx:id="colCliente" prefWidth="175.0" text="CLIENTE" />
+                <TableColumn fx:id="colCosto" prefWidth="100.0" text="COSTO EST." />
+                <TableColumn fx:id="colDias" prefWidth="68.0" text="DIAS" />
+            </columns>
+        </TableView>
+
+        <Button fx:id="btnEditar" layoutX="24.0" layoutY="434.0" prefHeight="32.0" prefWidth="150.0" styleClass="btn-editar" text="EDITAR SELECCION" />
+        <Button fx:id="btnAvanzarEstado" layoutX="186.0" layoutY="434.0" prefHeight="32.0" prefWidth="160.0" styleClass="btn-estado" text="AVANZAR ESTADO" />
+        <Button fx:id="btnEliminar" layoutX="358.0" layoutY="434.0" prefHeight="32.0" prefWidth="130.0" styleClass="btn-eliminar" text="ELIMINAR" />
+
+        <Label fx:id="lblMensaje" layoutX="24.0" layoutY="476.0" prefHeight="30.0" prefWidth="872.0" />
+    </children>
 </AnchorPane>
