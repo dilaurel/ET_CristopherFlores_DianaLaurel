@@ -109,10 +109,17 @@ public abstract class Dispositivo implements Entregable {
 
     public void avanzarEstado() {
         switch (this.estado) {
-            case EST_RECIBIDO -> this.estado = EST_MANTENCION;
-            case EST_MANTENCION -> this.estado = EST_LISTO;
-            case EST_LISTO -> this.estado = EST_ENTREGADO;
-            default -> throw new IllegalArgumentException("El dispositivo ya se encuentra en su estado final (Entregado).");
+            case EST_RECIBIDO:
+                this.estado = EST_MANTENCION;
+                break;
+            case EST_MANTENCION:
+                this.estado = EST_LISTO;
+                break;
+            case EST_LISTO:
+                this.estado = EST_ENTREGADO;
+                break;
+            default:
+                throw new IllegalArgumentException("El dispositivo ya se encuentra en su estado final (Entregado).");
         }
     }
     public abstract int calcularCostoMantencion();
