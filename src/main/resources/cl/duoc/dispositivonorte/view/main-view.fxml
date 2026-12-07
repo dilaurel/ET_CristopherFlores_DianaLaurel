@@ -1,75 +1,46 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<VBox prefHeight="600.0" prefWidth="980.0" stylesheets="@estilos.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.dispositivonorte.controller.MainController">
+<AnchorPane prefHeight="520.0" prefWidth="920.0"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.dispositivonorte.controller.MainController">
+    <children>
+        <VBox prefHeight="65.0" prefWidth="920.0" styleClass="header-banner">
+            <children>
+                <Label styleClass="header-title" text="TALLER DISPOSITIVONORTE - CONTROL DE MANTENCIONES" />
+                <Label styleClass="header-subtitle" text="Listado general, busqueda en tiempo real, estados y costos estimados" />
+            </children>
+        </VBox>
 
-    <!-- Barra superior azul de borde a borde -->
-    <HBox alignment="CENTER_LEFT" styleClass="barra-superior">
-        <Label text="Gestión de Mantenciones - DispositivoNorte" />
-    </HBox>
+        <Label layoutX="24.0" layoutY="84.0" style="-fx-font-weight: bold;" text="Buscar (Codigo/RUT/Cliente):" />
+        <TextField fx:id="txtBuscar" layoutX="195.0" layoutY="80.0" prefWidth="230.0" promptText="Ej: T-001 o Camila..." />
 
-    <VBox spacing="15.0" VBox.vgrow="ALWAYS">
-        <padding>
-            <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-        </padding>
-        <children>
-            <GridPane hgap="15.0" vgap="5.0">
-                <columnConstraints>
-                    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" percentWidth="50.0" />
-                    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" percentWidth="50.0" />
-                </columnConstraints>
-                <rowConstraints>
-                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                </rowConstraints>
-                <children>
-                    <Label styleClass="subtitulo-seccion" text="Buscar por código o cliente" />
-                    <Label layoutX="10.0" layoutY="16.0" styleClass="subtitulo-seccion" text="Filtrar por tipo" GridPane.columnIndex="1" />
-                    <TextField fx:id="txtBuscar" promptText="Buscar por código (N-001) o cliente (RUT/nombre)..." GridPane.rowIndex="1" />
-                    <ComboBox fx:id="cmbFiltroTipo" prefHeight="6.0" prefWidth="362.0" promptText="Todos" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                </children>
-            </GridPane>
-            <HBox alignment="CENTER_RIGHT">
-                <children>
-                    <Label fx:id="lblTotalRegistros" styleClass="subtitulo-seccion" text="Dispositivos registrados: 0" />
-                </children>
-            </HBox>
+        <Label layoutX="445.0" layoutY="84.0" style="-fx-font-weight: bold;" text="Filtrar Tipo: " />
+        <ComboBox fx:id="cmbFiltroTipo" layoutX="550.0" layoutY="80.0" prefWidth="140.0" />
 
-            <TableView fx:id="tblDispositivos" prefHeight="308.0" prefWidth="860.0">
-                <columns>
-                    <TableColumn fx:id="colCodigo" prefWidth="127.19999122619629" text="Código" />
-                    <TableColumn fx:id="colTipo" prefWidth="63.19999694824219" text="Tipo" />
-                    <TableColumn fx:id="colMarca" prefWidth="85.0" text="Marca" />
-                    <TableColumn fx:id="colModelo" prefWidth="95.0" text="Modelo" />
-                    <TableColumn fx:id="colAlmacenamiento" prefWidth="65.0" text="GB" />
-                    <TableColumn fx:id="colCliente" prefWidth="136.20004272460938" text="Cliente" />
-                    <TableColumn fx:id="colEstado" prefWidth="54.20001220703125" text="Estado" />
-                    <TableColumn fx:id="colCosto" prefWidth="110.0" text="Valor Calculado" />
-                    <TableColumn fx:id="colDias" prefWidth="65.0" text="Días" />
-                </columns>
-                <columnResizePolicy>
-                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
-                </columnResizePolicy>
-            </TableView>
+        <Button fx:id="btnNuevo" layoutX="720.0" layoutY="78.0" prefHeight="30.0" prefWidth="175.0" styleClass="btn-primario" text="+ NUEVO DISPOSITIVO" />
 
+        <TableView fx:id="tblDispositivos" layoutX="24.0" layoutY="122.0" prefHeight="300.0" prefWidth="872.0">
+            <columns>
+                <TableColumn fx:id="colCodigo" prefWidth="80.0" text="CODIGO" />
+                <TableColumn fx:id="colTipo" prefWidth="85.0" text="TIPO" />
+                <TableColumn fx:id="colMarca" prefWidth="85.0" text="MARCA" />
+                <TableColumn fx:id="colModelo" prefWidth="105.0" text="MODELO" />
+                <TableColumn fx:id="colAlmacenamiento" prefWidth="65.0" text="GB" />
+                <TableColumn fx:id="colEstado" prefWidth="105.0" text="ESTADO" />
+                <TableColumn fx:id="colCliente" prefWidth="175.0" text="CLIENTE" />
+                <TableColumn fx:id="colCosto" prefWidth="100.0" text="COSTO EST." />
+                <TableColumn fx:id="colDias" prefWidth="68.0" text="DIAS" />
+            </columns>
+        </TableView>
 
-            <HBox alignment="CENTER" prefHeight="62.0" prefWidth="15.0" spacing="15.0">
-                <children>
-                    <Button fx:id="btnNuevo" prefHeight="40.0" prefWidth="170.0" styleClass="btn-primario" text="+ Nuevo Dispositivo" />
-                    <Button fx:id="btnEditar" prefHeight="40.0" prefWidth="170.0" styleClass="btn-secundario" text="Editar Seleccionado" />
-                    <Button fx:id="btnAvanzarEstado" prefHeight="40.0" prefWidth="160.0" styleClass="btn-secundario" text="Avanzar Estado" />
-                    <Button fx:id="btnEliminar" prefHeight="40.0" prefWidth="140.0" styleClass="btn-peligro" text="Eliminar" />
-                </children>
-            </HBox>
+        <Button fx:id="btnEditar" layoutX="24.0" layoutY="434.0" prefHeight="32.0" prefWidth="150.0" styleClass="btn-editar" text="EDITAR SELECCION" />
+        <Button fx:id="btnAvanzarEstado" layoutX="186.0" layoutY="434.0" prefHeight="32.0" prefWidth="160.0" styleClass="btn-estado" text="AVANZAR ESTADO" />
+        <Button fx:id="btnEliminar" layoutX="358.0" layoutY="434.0" prefHeight="32.0" prefWidth="130.0" styleClass="btn-eliminar" text="ELIMINAR" />
 
-            <Label fx:id="lblMensaje" />
-        </children>
-
-
-    </VBox>
-
-</VBox>
+        <Label fx:id="lblMensaje" layoutX="24.0" layoutY="476.0" prefHeight="30.0" prefWidth="872.0" />
+    </children>
+</AnchorPane>
