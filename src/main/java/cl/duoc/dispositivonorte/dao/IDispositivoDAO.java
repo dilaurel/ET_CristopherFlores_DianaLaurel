@@ -1,30 +1,23 @@
 package cl.duoc.dispositivonorte.dao;
 
+import cl.duoc.dispositivonorte.conexionDB.PersistenciaException;
 import cl.duoc.dispositivonorte.model.Dispositivo;
 
-import java.sql.SQLException;
 import java.util.List;
 
 public interface IDispositivoDAO {
 
-    List<Dispositivo> listarTodos() throws SQLException;
+    List<Dispositivo> listarTodos() throws PersistenciaException;
 
-    /* Guarda un dispositivo nuevo con todos sus datos*/
-    void insertar(Dispositivo dispositivo) throws SQLException;
+    void insertar(Dispositivo dispositivo) throws PersistenciaException;
 
-    /* Elimina el dispositivo con el código interno indicado*/
-    void eliminar(String codigoInterno) throws SQLException;
+    void eliminar(String codigoInterno) throws PersistenciaException;
 
-    /*Modifica datos del dispositivo*/
-    void actualizar(Dispositivo dispositivo) throws SQLException;
+    void actualizar(Dispositivo dispositivo) throws PersistenciaException;
 
-    /*Verifica si ya existe un dispositivo con el código interno indicado*/
-    boolean existeCodigo(String codigoInterno) throws SQLException;
+    boolean existeCodigo(String codigoInterno) throws PersistenciaException;
 
-    /*Cuenta cuántos dispositivos están asociados a un cliente por su RUT*/
-    int contarPorCliente(String rutCliente) throws SQLException;
+    int contarPorCliente(String rut) throws PersistenciaException;
 
-    /* Cuenta cuántos dispositivos existen En Mantencion para cada tipo y validar el cupo máimo*/
-    int contarEnMantencionPorTipo(String tipo) throws SQLException;
+    int contarEnMantencionPorTipo(String tipo) throws PersistenciaException;
 }
-

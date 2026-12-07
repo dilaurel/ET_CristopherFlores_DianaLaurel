@@ -5,6 +5,8 @@ public class Tablet extends Dispositivo {
     private boolean tieneLapiz;
     private double tamanioPantalla;
 
+    public static final String TIPO = "TABLET";
+
     public Tablet(boolean tieneLapiz, double tamanioPantalla) {
         this.setTieneLapiz(tieneLapiz);
         this.setTamanioPantalla(tamanioPantalla);
@@ -12,8 +14,10 @@ public class Tablet extends Dispositivo {
 
     public Tablet(String codigoInterno, String marca, String modelo, int almacenamiento, String estado, Cliente cliente, boolean tieneLapiz, double tamanioPantalla) {
         super(codigoInterno, marca, modelo, almacenamiento, estado, cliente);
-        this.setTieneLapiz(tieneLapiz);
-        this.setTamanioPantalla(tamanioPantalla);
+        if (!getCodigoInterno().startsWith("T-"))
+            throw new IllegalArgumentException("Para Tablet el código debe comenzar con T- (ej: T-001, T-0020).");
+        setTieneLapiz(tieneLapiz);
+        setTamanioPantalla(tamanioPantalla);
     }
 
     public boolean isTieneLapiz() {
@@ -29,6 +33,10 @@ public class Tablet extends Dispositivo {
     }
 
     public void setTamanioPantalla(double tamanioPantalla) {
+
+        if(tamanioPantalla < 8.0 ||  tamanioPantalla > 12.0)
+            throw new IllegalArgumentException("El tamano de pantalla de la Tablet debe ser entre 8 y 12 pulgadas.");
+
         this.tamanioPantalla = tamanioPantalla;
     }
 
@@ -36,7 +44,7 @@ public class Tablet extends Dispositivo {
 
     @Override
     public String getTipo() {
-        return "TABLET";
+        return TIPO;
     }
 
     @Override

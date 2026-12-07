@@ -5,6 +5,7 @@ public class Notebook extends Dispositivo {
     private boolean pantallaTactil;
     private String tipoProcesador;
 
+    public static final String TIPO = "NOTEBOOK";
 
     public Notebook(boolean pantallaTactil, String tipoProcesador) {
         this.pantallaTactil = pantallaTactil;
@@ -13,6 +14,9 @@ public class Notebook extends Dispositivo {
 
     public Notebook(String codigoInterno, String marca, String modelo, int almacenamiento, String estado, Cliente cliente, boolean pantallaTactil, String tipoProcesador) {
         super(codigoInterno, marca, modelo, almacenamiento, estado, cliente);
+
+        if(!getCodigoInterno().startsWith("N-"))
+            throw new IllegalArgumentException("Para Notebook el código debe comenzar con N- (ej: N-001, N-002).");{}
         setPantallaTactil(pantallaTactil);
         setTipoProcesador(tipoProcesador);
     }
@@ -30,6 +34,12 @@ public class Notebook extends Dispositivo {
     }
 
     public void setTipoProcesador(String tipoProcesador) {
+
+        if(tipoProcesador == null ||
+                (!tipoProcesador.equalsIgnoreCase("AMD") &&
+                        !tipoProcesador.equalsIgnoreCase("Intel"))) {
+            throw new IllegalArgumentException("El procesador del notebook debe ser Intel o AMD.");        }
+
         this.tipoProcesador = tipoProcesador;
     }
 
@@ -62,3 +72,4 @@ public class Notebook extends Dispositivo {
         return DIAS_MINIMOS + 2;
     }
 }
+
