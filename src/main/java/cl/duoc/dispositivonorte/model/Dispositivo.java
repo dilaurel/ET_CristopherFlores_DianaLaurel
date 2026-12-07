@@ -9,6 +9,11 @@ public abstract class Dispositivo implements Entregable {
     private String estado;
     private Cliente cliente;
 
+    public static final String EST_RECIBIDO = "Recibido";
+    public static final String EST_MANTENCION = "En mantencion";
+    public static final String EST_LISTO = "Listo";
+    public static final String EST_ENTREGADO = "Entregado";
+
     public Dispositivo() {
     }
 
@@ -26,8 +31,17 @@ public abstract class Dispositivo implements Entregable {
         return codigoInterno;
     }
 
-    public void setCodigoInterno(String codigoInterno) {
-        this.codigoInterno = codigoInterno;
+    public void setCodigoInterno(String codInterno) {
+        if (codInterno == null || codInterno.isBlank()) {
+            throw new IllegalArgumentException("El código interno es obligatorio");
+        }
+
+        String codLimpio = codInterno.trim().toUpperCase();
+        if (!codLimpio.matches("^[TN]-\\d+$")) {
+            throw new IllegalArgumentException("Formato invalido: use T- seguido de numeros (Tablet) o N- seguido de numeros (Notebook).");
+        }
+
+        this.codigoInterno = codLimpio;
     }
 
     public String getMarca() {
@@ -35,7 +49,11 @@ public abstract class Dispositivo implements Entregable {
     }
 
     public void setMarca(String marca) {
-        this.marca = marca;
+
+        if(marca == null|| marca .isBlank())
+            throw new IllegalArgumentException("La marca es obligatoria");
+
+        this.marca = marca.trim();
     }
 
     public String getModelo() {
@@ -43,7 +61,10 @@ public abstract class Dispositivo implements Entregable {
     }
 
     public void setModelo(String modelo) {
-        this.modelo = modelo;
+
+        if(modelo == null || modelo.isBlank())
+            throw new IllegalArgumentException("El modelo es obligatorio");
+        this.modelo = modelo.trim();
     }
 
     public int getAlmacenamiento() {
@@ -51,6 +72,10 @@ public abstract class Dispositivo implements Entregable {
     }
 
     public void setAlmacenamiento(int almacenamiento) {
+
+        if(almacenamiento <32 || almacenamiento >1000)
+            throw new IllegalArgumentException("El almacenamiento debe estar entre 32 GB y 1000 GB.");
+
         this.almacenamiento = almacenamiento;
     }
 
@@ -60,6 +85,11 @@ public abstract class Dispositivo implements Entregable {
     }
 
     public void setEstado(String estado) {
+
+        if(estado == null || (!estado.equals(EST_RECIBIDO) && !estado.equals(EST_MANTENCION)
+                && !estado.equals(EST_ENTREGADO) && !estado.equals(EST_LISTO) ))
+
+            throw new IllegalArgumentException("Estado invalido. Debe ser: Recibido, En mantencion, Listo o Entregado.");
         this.estado = estado;
     }
 
@@ -68,6 +98,10 @@ public abstract class Dispositivo implements Entregable {
     }
 
     public void setCliente(Cliente cliente) {
+
+        if(cliente == null)
+            throw new IllegalArgumentException("Se debe asociar a un cliente");
+
         this.cliente = cliente;
     }
 
@@ -75,20 +109,12 @@ public abstract class Dispositivo implements Entregable {
 
     public void avanzarEstado() {
         switch (this.estado) {
-            case "Recibido":
-                this.estado = "En mantención";
-                break;
-            case "En mantención":
-                this.estado = "Listo";
-                break;
-            case "Listo":
-                this.estado = "Entregado";
-                break;
-            default:
-                break;
+            case EST_RECIBIDO -> this.estado = EST_MANTENCION;
+            case EST_MANTENCION -> this.estado = EST_LISTO;
+            case EST_LISTO -> this.estado = EST_ENTREGADO;
+            default -> throw new IllegalArgumentException("El dispositivo ya se encuentra en su estado final (Entregado).");
         }
-
-
     }
     public abstract int calcularCostoMantencion();
 }
+
